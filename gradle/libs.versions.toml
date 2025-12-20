@@ -22,7 +22,7 @@ app-build-minimumSDK = "26"
 app-build-javaVersion = "VERSION_17"
 app-build-kotlinJVMTarget = "17"
 retrofit = "2.9.0"
-converter-gson = "2.9.0"
+converter-gson = "3.0.0"
 
 [libraries]
 #AndroidX
