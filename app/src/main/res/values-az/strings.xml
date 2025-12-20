@@ -3,4 +3,5 @@
     <string name="app_launcher_name">Klaviatura</string>
     <string name="redirection_note">Növbəti skrində mövcud klaviatura olması üçün Fossify Klaviaturanı aktivləşdirməyinizi xahiş edirik. Aktivləşdirdikdən sonra, \"Geri\" düyməsinə basın.</string>
     <string name="change_keyboard">Klaviaturanı dəyişin</string>
+    <string name="auto_correct">Mətni avtomatik düzəlt</string>
 </resources>

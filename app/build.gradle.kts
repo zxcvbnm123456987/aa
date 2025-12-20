@@ -144,6 +144,7 @@ dependencies {
     implementation(libs.androidx.autofill)
 
     implementation(libs.bundles.room)
+    implementation(libs.bundles.retrofit)
     ksp(libs.androidx.room.compiler)
     detektPlugins(libs.compose.detekt)
 }

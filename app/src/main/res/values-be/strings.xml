@@ -47,4 +47,5 @@
     <string name="flags">Сцягі</string>
     <string name="voice_typing_method">Метад галасавога ўводу</string>
     <string name="switch_to_voice_typing">Пераключыцца на галасавы ўвод</string>
+    <string name="auto_correct">Аўтавыпраўленне тэксту</string>
 </resources>

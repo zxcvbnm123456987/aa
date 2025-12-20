@@ -43,7 +43,15 @@ import org.fossify.keyboard.extensions.getStrokeColor
 import org.fossify.keyboard.extensions.safeStorageContext
 import org.fossify.keyboard.helpers.*
 import org.fossify.keyboard.interfaces.OnKeyboardActionListener
+import org.fossify.keyboard.network.GeminiApiService
+import org.fossify.keyboard.network.data.CorrectedTextResponse
+import org.fossify.keyboard.network.data.RequestBody
 import org.fossify.keyboard.views.MyKeyboardView
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
 import java.io.ByteArrayOutputStream
 import java.util.Locale
 
@@ -74,6 +82,7 @@ class SimpleKeyboardIME : InputMethodService(), OnKeyboardActionListener, Shared
     private var breakIterator: BreakIterator? = null
 
     private lateinit var binding: KeyboardViewKeyboardBinding
+    private lateinit var geminiApiService: GeminiApiService
 
     override fun onInitializeInterface() {
         super.onInitializeInterface()
@@ -88,6 +97,17 @@ class SimpleKeyboardIME : InputMethodService(), OnKeyboardActionListener, Shared
             setEditorInfo(currentInputEditorInfo)
             setupEdgeToEdge()
             mOnKeyboardActionListener = this@SimpleKeyboardIME
+        }
+
+        val retrofit = Retrofit.Builder()
+            .baseUrl("https://gemini.google.com/v1/grammar/")
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+
+        geminiApiService = retrofit.create(GeminiApiService::class.java)
+
+        binding.fabAutoCorrect.setOnClickListener {
+            correctText()
         }
 
         return binding.root
@@ -607,4 +627,31 @@ class SimpleKeyboardIME : InputMethodService(), OnKeyboardActionListener, Shared
         val keyboard = MyKeyboard(this, keyboardXml, enterKeyType)
         return adjustForEmojiButton(keyboard)
     }
+
+    private fun correctText() {
+        val inputConnection = currentInputConnection ?: return
+        val text = inputConnection.getExtractedText(ExtractedTextRequest(), 0).text.toString()
+
+        if (text.isNotEmpty()) {
+            val requestBody = RequestBody(text)
+            geminiApiService.correctText(requestBody).enqueue(object : Callback<CorrectedTextResponse> {
+                override fun onResponse(call: Call<CorrectedTextResponse>, response: Response<CorrectedTextResponse>) {
+                    if (response.isSuccessful) {
+                        val correctedText = response.body()?.correctedText
+                        if (correctedText != null) {
+                            inputConnection.beginBatchEdit()
+                            inputConnection.deleteSurroundingText(text.length, 0)
+                            inputConnection.commitText(correctedText, 1)
+                            inputConnection.endBatchEdit()
+                        }
+                    }
+                }
+
+                override fun onFailure(call: Call<CorrectedTextResponse>, t: Throwable) {
+                    // Handle error
+                }
+            })
+        }
+    }
+
 }

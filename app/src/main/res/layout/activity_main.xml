@@ -51,7 +51,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/change_keyboard_holder"
+                android:layout_below="@id/change_keyboard_holder"
                 android:orientation="vertical">
 
                 <org.fossify.commons.views.MyEditText
@@ -97,4 +97,14 @@
             </LinearLayout>
         </RelativeLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_auto_correct"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:contentDescription="@string/auto_correct"
+        android:src="@drawable/ic_auto_correct" />
+
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
